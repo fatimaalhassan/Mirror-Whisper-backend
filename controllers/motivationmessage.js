@@ -7,7 +7,6 @@ const MESSAGES = [
   "Your effort matters. Keep going.",
   "Be proud of how far you’ve come."
 ];
-// GET /motivation/random  (Protected لأننا حاطينه تحت verifyToken في server.js)
 router.get("/random", (req, res) => {
   const i = Math.floor(Math.random() * MESSAGES.length);
   res.json({ message: MESSAGES[i] });
