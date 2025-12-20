@@ -20,13 +20,18 @@ router.get('/sign-token', (req, res) => {
 router.post('/verify-token', (req, res) => {
   try {
     const authHeader = req.headers.authorization;
+    
+    if (!authHeader) {
+      return res.status(401).json({ message: 'Missing authorization header' });
+    }
+    
     const token = authHeader.split(' ')[1];
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
     res.json({ user: decoded });
   } catch (err) {
-    res.status(401).json({ message: 'invalid token' });
+    res.status(401).json({ message: 'Invalid token' });
   }
 });
 
